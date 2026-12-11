@@ -47,9 +47,9 @@ it('saves a manager\'s correction of a colleague\'s time entry', function () {
         ->assertSee('Saved')
         ->assertNoJavaScriptErrors();
 
-    // Side effects, read inside the tenant; times are stored in UTC.
+    // Side effects, read inside the tenant; a stored time reads in the app's time zone.
     expect($tenant->run(fn () => $entry->refresh()->ended_at->toDateTimeString()))
-        ->toBe('2026-03-02 17:00:00');
+        ->toBe('2026-03-02 18:00:00');
 });
 ```
 
